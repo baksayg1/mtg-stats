@@ -1,32 +1,29 @@
-export default function Home() {
+export default function HomePage() {
   return (
-    <main className="min-h-screen p-10">
-      <h1 className="text-4xl font-bold mb-6">MTG League Statisztika</h1>
+    <main className="max-w-xl mx-auto p-10">
+      <h1 className="text-3xl font-bold mb-6">
+        LOL statisztikák
+      </h1>
 
-      <p className="text-lg mb-4">
-        Üdv a Magic the Gathering ligánk statisztikai oldalán.
+      <p className="mb-4">
+        Ezeken az oldalakon a LOL eredményeit lehet megtekinteni.
+      </p>
+
+      <p className="mb-4">
+        Válassz a fenti menüből:
       </p>
 
       <ul className="list-disc ml-6 space-y-2">
-        <li>Örökrangsor</li>
-        <li>Játékos statisztika</li>
-        <li>Head-to-head statisztikák</li>
-        <li>Verseny részletező meccslistával</li>
+        <li>
+          <strong>Events</strong> – a versenyek eredményei
+        </li>
+        <li>
+          <strong>Players</strong> – a játékosok statisztikái
+        </li>
+        <li>
+          <strong>Head-to-Head</strong> – egymás elleni eredmények
+        </li>
       </ul>
-
-      <a
-        href="/leaderboard"
-        className="inline-block mt-6 px-4 py-2 bg-black text-white rounded"
-      >
-        Örökrangsor megnyitása
-      </a>
-
-      <a
-        href="/players"
-        className="inline-block mt-3 px-4 py-2 bg-black text-white rounded"
-      >
-        Játékos statisztika
-      </a>
     </main>
   );
 }
