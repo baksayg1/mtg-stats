@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  }
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Event {
+  id           String   @id
+  date         DateTime
+  place        String?
+  type         String?
+  subtype      String?
+  ful          String?
+  format       String?
+  subformat    String?
+  subsubformat String?
+  tp           String?
+  b1           String?
+  b2           String?
+  b3           String?
+  createdAt    DateTime @default(now())
+
+  matches      Match[]
+  results      Result[]
+}
+
+model Match {
+  id        Int      @id @default(autoincrement())
+  eventId   String
+  round     Int
+  player1   String
+  player2   String
+  gwin1     Int
+  gwin2     Int
+  draw      Int      @default(0)
+
+  event     Event    @relation(fields: [eventId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model Result {
+  id        Int      @id @default(autoincrement())
+  eventId   String
+  player    String
+  rank      Int
+  points    Int
+  wins      Int
+  losses    Int
+  draws     Int
+
+  omp       Float?
+  gwp       Float?
+  ogp       Float?
+  seat      String?
+  color     String?
+
+  event     Event    @relation(fields: [eventId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+

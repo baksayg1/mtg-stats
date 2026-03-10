@@ -1,0 +1,6 @@
+-- AlterTable
+ALTER TABLE "Result" ADD COLUMN     "color" TEXT,
+ADD COLUMN     "gwp" DOUBLE PRECISION,
+ADD COLUMN     "ogp" DOUBLE PRECISION,
+ADD COLUMN     "omp" DOUBLE PRECISION,
+ADD COLUMN     "seat" TEXT;
