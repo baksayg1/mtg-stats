@@ -122,8 +122,7 @@ const h2hStats = data
         <tr className="bg-gray-200">
           <th className="border p-2">ID</th>
           <th className="border p-2">Dátum</th>
-          <th className="border p-2">Forduló</th>
-          <th className="border p-2">Eredmény</th>
+                    <th className="border p-2">Eredmény</th>
           <th className="border p-2">Boosterek</th>
         </tr>
       </thead>
@@ -135,7 +134,6 @@ const h2hStats = data
             <td className="border p-2">
               {new Date(m.date).toISOString().slice(0, 10).replaceAll("-", ".")}
             </td>
-            <td className="border p-2 text-center">{m.round}</td>
             <td className="border p-2 text-center">{m.score}</td>
             <td className="border p-2 text-center">{m.boosters}</td>
           </tr>

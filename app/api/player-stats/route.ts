@@ -18,9 +18,9 @@ function getRecordFromMatches(
 
   for (const m of matchesData) {
     if (m.gwin1 === m.gwin2) {
-  draws++;
-  continue;
-  }
+      draws++;
+      continue;
+    }
 
     if (m.player1 === player) {
       if (m.gwin1 > m.gwin2) wins++;
@@ -31,8 +31,12 @@ function getRecordFromMatches(
     }
   }
 
-  const matches = matchesData.length;
-  const matchWinRate = matches > 0 ? wins / matches : null;
+    const matches = matchesData.length;
+
+    const matchPoints = wins * 3 + draws * 1;
+    const maxPoints = matches * 3;
+
+    const matchWinRate = maxPoints > 0 ? matchPoints / maxPoints : null;
 
   return {
     matches,
@@ -41,6 +45,35 @@ function getRecordFromMatches(
     draws,
     matchWinRate,
   };
+}
+
+function getColorStats(colors: Array<string | null | undefined>) {
+  const stats = {
+    W: 0,
+    U: 0,
+    B: 0,
+    R: 0,
+    G: 0,
+  };
+
+  for (const colorValue of colors) {
+    if (!colorValue) continue;
+
+    for (const ch of colorValue) {
+      if (ch === "W") stats.W += 2;
+      else if (ch === "U") stats.U += 2;
+      else if (ch === "B") stats.B += 2;
+      else if (ch === "R") stats.R += 2;
+      else if (ch === "G") stats.G += 2;
+      else if (ch === "w") stats.W += 1;
+      else if (ch === "u") stats.U += 1;
+      else if (ch === "b") stats.B += 1;
+      else if (ch === "r") stats.R += 1;
+      else if (ch === "g") stats.G += 1;
+    }
+  }
+
+  return stats;
 }
 
 export async function GET(req: Request) {
@@ -95,15 +128,35 @@ const matchesData = await prisma.match.findMany({
 
 const playerResults = await prisma.result.findMany({
   where: { player },
+  orderBy: {
+    event: {
+      date: "asc",
+    },
+  },
   select: {
     eventId: true,
     rank: true,
+    color: true,
+    event: {
+      select: {
+        date: true,
+      },
+    },
   },
 });
 
 const resultMap = Object.fromEntries(
   playerResults.map((r) => [r.eventId, r.rank])
 );
+
+const colorStats = getColorStats(playerResults.map((r) => r.color));
+
+const placementTimeline = playerResults
+  .filter((r) => r.rank !== null && r.rank !== undefined)
+  .map((r) => ({
+    date: r.event.date,
+    rank: r.rank,
+  }));
 
   const lol8Placements = await prisma.result.groupBy({
   by: ["rank"],
@@ -203,6 +256,8 @@ const resultMap = Object.fromEntries(
     },
     placements,
     lol8Placements,
+    colorStats,
+    placementTimeline,
     matchList,
   });
 }
