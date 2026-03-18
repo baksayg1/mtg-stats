@@ -27,7 +27,7 @@ export default async function EventsPage({
   const results = await prisma.result.findMany({
     where: { eventId: selectedId },
     orderBy: { rank: "asc" },
-});
+  });
 
   const matches = await prisma.match.findMany({
     where: { eventId: selectedId },
@@ -35,11 +35,11 @@ export default async function EventsPage({
   });
 
   console.log("matches count:", matches.length);
-    console.log(
+  console.log(
     "rounds:",
     [...new Set(matches.map((m) => m.round))].sort((a, b) => a - b)
   );
-    console.log("first match:", matches[0]);
+  console.log("first match:", matches[0]);
 
   if (!event) {
     return <main className="p-10">Nincs esemény.</main>;
@@ -48,7 +48,7 @@ export default async function EventsPage({
   const formatDate = (d: Date) =>
     d.toISOString().slice(0, 10).replaceAll("-", ".");
 
-    const rounds = [...new Set(matches.map((m) => m.round))].sort((a, b) => a - b);
+  const rounds = [...new Set(matches.map((m) => m.round))].sort((a, b) => a - b);
 
   const formatMatchScore = (gwin1: number, gwin2: number, draw: number) => {
     if (draw > 0) {
@@ -59,7 +59,7 @@ export default async function EventsPage({
   };
 
   return (
-    <main className="min-h-screen p-10 max-w-xl">
+    <main className="min-h-screen p-10 max-w-xl text-gray-900 dark:text-gray-100">
       <h1 className="text-3xl font-bold mb-6">Események</h1>
 
       <form method="GET" className="mb-6">
@@ -69,7 +69,7 @@ export default async function EventsPage({
           <select
             name="id"
             defaultValue={event.id}
-            className="border p-2 rounded w-full mb-3"
+            className="border p-2 rounded w-full mb-3 bg-white text-gray-900 border-gray-300 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
           >
             {events.map((e) => (
               <option key={e.id} value={e.id}>
@@ -79,7 +79,7 @@ export default async function EventsPage({
           </select>
 
           <button
-            className="px-4 py-2 bg-black text-white rounded"
+            className="px-4 py-2 bg-black text-white rounded dark:bg-gray-200 dark:text-gray-900"
             type="submit"
           >
             Betöltés
@@ -87,7 +87,7 @@ export default async function EventsPage({
         </label>
       </form>
 
-      <div className="border rounded p-4 space-y-2 bg-gray-50">
+      <div className="border rounded p-4 space-y-2 bg-gray-50 border-gray-300 dark:bg-gray-800 dark:border-gray-700">
         <div>
           <strong>Esemény sorszáma:</strong> {event.id}
         </div>
@@ -131,71 +131,73 @@ export default async function EventsPage({
 
       <h2 className="text-2xl font-bold mt-10 mb-4">Végeredmény</h2>
 
-<table className="border-collapse border w-full text-sm">
-  <thead>
-  <tr className="bg-gray-200">
-    <th className="border p-2">Helyezés</th>
-    <th className="border p-2">Játékos</th>
-    <th className="border p-2">Pont</th>
-    <th className="border p-2">W/L/D</th>
-    <th className="border p-2">OMP</th>
-    <th className="border p-2">GWP</th>
-    <th className="border p-2">OGP</th>
-    <th className="border p-2">Seat</th>
-    <th className="border p-2">Szín</th>
-  </tr>
-</thead>
+      <table className="border-collapse border w-full text-sm border-gray-300 dark:border-gray-700">
+        <thead>
+          <tr className="bg-gray-200 dark:bg-gray-700">
+            <th className="border p-2 border-gray-300 dark:border-gray-700">Helyezés</th>
+            <th className="border p-2 border-gray-300 dark:border-gray-700">Játékos</th>
+            <th className="border p-2 border-gray-300 dark:border-gray-700">Pont</th>
+            <th className="border p-2 border-gray-300 dark:border-gray-700">W/L/D</th>
+            <th className="border p-2 border-gray-300 dark:border-gray-700">OMP</th>
+            <th className="border p-2 border-gray-300 dark:border-gray-700">GWP</th>
+            <th className="border p-2 border-gray-300 dark:border-gray-700">OGP</th>
+            <th className="border p-2 border-gray-300 dark:border-gray-700">Seat</th>
+            <th className="border p-2 border-gray-300 dark:border-gray-700">Szín</th>
+          </tr>
+        </thead>
 
-  <tbody>
-    {results.map((r) => (
-      <tr key={r.id}>
-  <td className="border p-2">{r.rank}</td>
-  <td className="border p-2">{r.player}</td>
-  <td className="border p-2">{r.points}</td>
-  <td className="border p-2">
-    {r.wins}/{r.losses}/{r.draws}
-  </td>
-  <td className="border p-2">{r.omp ?? "-"}</td>
-  <td className="border p-2">{r.gwp ?? "-"}</td>
-  <td className="border p-2">{r.ogp ?? "-"}</td>
-  <td className="border p-2">{r.seat ?? "-"}</td>
-  <td className="border p-2">{r.color ?? "-"}</td>
-</tr>
-    ))}
-  </tbody>
-</table>
+        <tbody>
+          {results.map((r) => (
+            <tr key={r.id} className="dark:bg-gray-900">
+              <td className="border p-2 border-gray-300 dark:border-gray-700">{r.rank}</td>
+              <td className="border p-2 border-gray-300 dark:border-gray-700">{r.player}</td>
+              <td className="border p-2 border-gray-300 dark:border-gray-700">{r.points}</td>
+              <td className="border p-2 border-gray-300 dark:border-gray-700">
+                {r.wins}/{r.losses}/{r.draws}
+              </td>
+              <td className="border p-2 border-gray-300 dark:border-gray-700">{r.omp ?? "-"}</td>
+              <td className="border p-2 border-gray-300 dark:border-gray-700">{r.gwp ?? "-"}</td>
+              <td className="border p-2 border-gray-300 dark:border-gray-700">{r.ogp ?? "-"}</td>
+              <td className="border p-2 border-gray-300 dark:border-gray-700">{r.seat ?? "-"}</td>
+              <td className="border p-2 border-gray-300 dark:border-gray-700">{r.color ?? "-"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
       <h2 className="text-2xl font-bold mt-10 mb-4">Meccsek</h2>
 
       <div className="space-y-4">
-{rounds.map((round) => {
-  const roundMatches = matches.filter((m) => m.round === round);
+        {rounds.map((round) => {
+          const roundMatches = matches.filter((m) => m.round === round);
 
-  return (
-    <div key={round} className="border rounded p-4 bg-gray-50">
-      <h3 className="text-lg font-semibold mb-2">{round}. forduló</h3>
+          return (
+            <div
+              key={round}
+              className="border rounded p-4 bg-gray-50 border-gray-300 dark:bg-gray-800 dark:border-gray-700"
+            >
+              <h3 className="text-lg font-semibold mb-2">{round}. forduló</h3>
 
-      <div className="space-y-2 mt-2">
-  {roundMatches.map((m) => (
-    <div
-      key={m.id}
-      className="grid grid-cols-[1fr_auto_1fr] gap-4 items-center"
-    >
-      <div className="text-right">{m.player1}</div>
+              <div className="space-y-2 mt-2">
+                {roundMatches.map((m) => (
+                  <div
+                    key={m.id}
+                    className="grid grid-cols-[1fr_auto_1fr] gap-4 items-center"
+                  >
+                    <div className="text-right">{m.player1}</div>
 
-      <div className="font-mono text-center">
-        {formatMatchScore(m.gwin1, m.gwin2, m.draw)}
+                    <div className="font-mono text-center">
+                      {formatMatchScore(m.gwin1, m.gwin2, m.draw)}
+                    </div>
+
+                    <div>{m.player2}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
-
-      <div>{m.player2}</div>
-    </div>
-  ))}
-</div>
-    </div>
-  );
-})}
-      </div>
-
     </main>
   );
 }
